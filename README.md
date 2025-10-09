@@ -1,12 +1,12 @@
 # CLI-MD-Converter
 
 ## What I want to add to Tokenizer
-- [ ] Headers
+- [x] Headers
 - [ ] List Block 
-- [ ] Paragraph Blocks
+- [x] Paragraph Blocks
 - [ ] Blank Blocks
 - [ ] Block Quotes
-- [ ] Inline Italic Texts
-- [ ] Inline Bold Texts
-- [ ] Inline Code
-- [ ] Inline Texts
+- [x] Inline Italic Texts
+- [x] Inline Bold Texts
+- [x] Inline Code
+- [x] Inline Texts
