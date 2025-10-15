@@ -10,6 +10,7 @@ pub enum TokenType {
     ListToken,
     ParagraphToken,
     BlankToken,
+    BlockQuoteToken { depth: usize },
     InlineItalicToken,
     InlineBoldToken,
     InlineCodeToken,
@@ -28,6 +29,7 @@ impl fmt::Display for TokenType {
             TokenType::InlineBoldToken => write!(f, "b"),
             TokenType::InlineCodeToken => write!(f, "code"),
             TokenType::InlineTextToken => write!(f, "text"),
+            TokenType::BlockQuoteToken { depth: _ } => write!(f, "blockquote"),
         }
     }
 }
@@ -68,6 +70,18 @@ pub fn tokenize_blocks(file_name: &str) -> Vec<Token> {
                 token_type: TokenType::BlankToken,
             };
             tokens.push(token);
+        } else if line.starts_with(">") {
+            let re = Regex::new(r"^(>+)\s?(.*)").unwrap();
+            if let Some(caps) = re.captures(&line) {
+                let depth = caps.get(1).unwrap().as_str().len();
+                let content = caps.get(2).unwrap().as_str().trim().to_string();
+
+                let token: Token = Token {
+                    content,
+                    token_type: TokenType::BlockQuoteToken { depth },
+                };
+                tokens.push(token);
+            }
         } else {
             let token: Token = Token {
                 content: line,

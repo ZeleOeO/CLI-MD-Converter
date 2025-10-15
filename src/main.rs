@@ -14,7 +14,7 @@ fn main() {
         env::current_dir().unwrap().display()
     );
     let tokens = tokenize_blocks("test.md");
-    let parsed = parser::parse(tokens);
+    let parsed = parser::parse(&tokens);
 
     println!("{}", parsed);
 }

@@ -1,6 +1,6 @@
 use core::fmt;
 
-use crate::tokenizer::{self, Token, TokenType};
+use crate::tokenizer::{self, Token, TokenType, tokenize_blocks};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct HTMLNode {
@@ -50,7 +50,7 @@ impl fmt::Display for HTMLNode {
     }
 }
 
-pub fn parse(tokens: Vec<Token>) -> HTMLNode {
+pub fn parse(tokens: &Vec<Token>) -> HTMLNode {
     let mut root = HTMLNode::new();
 
     for token in tokens.iter() {
@@ -99,13 +99,35 @@ pub fn parse(tokens: Vec<Token>) -> HTMLNode {
                 }
             }
 
-            TokenType::InlineBoldToken => {}
+            TokenType::BlockQuoteToken { .. } => {}
 
-            TokenType::InlineCodeToken => {}
+            TokenType::InlineBoldToken => {
+                let mut node = parse_inline(&token.content);
+                if let Some(children) = root.children.as_mut() {
+                    children.append(node.as_mut());
+                }
+            }
 
-            TokenType::InlineTextToken => {}
+            TokenType::InlineCodeToken => {
+                let mut node = parse_inline(&token.content);
+                if let Some(children) = root.children.as_mut() {
+                    children.append(node.as_mut());
+                }
+            }
 
-            TokenType::InlineItalicToken => {}
+            TokenType::InlineTextToken => {
+                let mut node = parse_inline(&token.content);
+                if let Some(children) = root.children.as_mut() {
+                    children.append(node.as_mut());
+                }
+            }
+
+            TokenType::InlineItalicToken => {
+                let mut node = parse_inline(&token.content);
+                if let Some(children) = root.children.as_mut() {
+                    children.append(node.as_mut());
+                }
+            }
         }
     }
 
